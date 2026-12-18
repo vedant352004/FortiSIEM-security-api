@@ -58,6 +58,69 @@ security_events = [
         "source_ip": "192.168.1.70",
         "severity": "CRITICAL",
         "message": "Suspicious privilege escalation"
+    },
+    {
+        "event_id": 1004,
+        "timestamp": "2026-12-18T09:45:00Z",
+        "event_type": "BRUTE_FORCE_DETECTED",
+        "username": "root",
+        "source_ip": "10.0.0.25",
+        "severity": "CRITICAL",
+        "message": "Possible SSH brute force attack"
+    },
+    {
+        "event_id": 1005,
+        "timestamp": "2026-12-18T09:50:00Z",
+        "event_type": "FIREWALL_CONNECTION_BLOCKED",
+        "username": "unknown",
+        "source_ip": "172.16.0.15",
+        "severity": "MEDIUM",
+        "message": "Firewall blocked suspicious connection"
+    },
+    {
+        "event_id": 1006,
+        "timestamp": "2026-12-18T09:55:00Z",
+        "event_type": "MALWARE_DETECTED",
+        "username": "user2",
+        "source_ip": "192.168.1.80",
+        "severity": "CRITICAL",
+        "message": "Malware detected on endpoint"
+    },
+    {
+        "event_id": 1007,
+        "timestamp": "2026-12-18T10:00:00Z",
+        "event_type": "SUSPICIOUS_NETWORK_ACTIVITY",
+        "username": "user3",
+        "source_ip": "10.10.10.15",
+        "severity": "HIGH",
+        "message": "Unusual outbound network traffic"
+    },
+    {
+        "event_id": 1008,
+        "timestamp": "2026-12-18T10:05:00Z",
+        "event_type": "USER_ACCOUNT_LOCKED",
+        "username": "employee1",
+        "source_ip": "192.168.1.90",
+        "severity": "HIGH",
+        "message": "User account locked after repeated failures"
+    },
+    {
+        "event_id": 1009,
+        "timestamp": "2026-12-18T10:10:00Z",
+        "event_type": "FILE_INTEGRITY_CHANGED",
+        "username": "admin",
+        "source_ip": "192.168.1.50",
+        "severity": "MEDIUM",
+        "message": "Critical system file modification detected"
+    },
+    {
+        "event_id": 1010,
+        "timestamp": "2026-12-18T10:15:00Z",
+        "event_type": "MULTIPLE_LOGIN_FAILURES",
+        "username": "testuser",
+        "source_ip": "203.0.113.25",
+        "severity": "HIGH",
+        "message": "Repeated authentication failures detected"
     }
 ]
 
