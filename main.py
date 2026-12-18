@@ -1,7 +1,7 @@
 import os
 import hmac
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Depends
 from datetime import datetime, timezone
 
 app = FastAPI(
@@ -10,11 +10,13 @@ app = FastAPI(
     version="1.0"
 )
 
-# Read the API key from an environment variable
+# Read API key from Render environment variable
 API_KEY = os.getenv("API_KEY")
 
 
+# Verify API key received in HTTP request header
 def verify_api_key(x_api_key: str = Header(default=None)):
+
     if not API_KEY:
         raise HTTPException(
             status_code=500,
@@ -28,6 +30,7 @@ def verify_api_key(x_api_key: str = Header(default=None)):
         )
 
 
+# Sample security events
 security_events = [
     {
         "event_id": 1001,
@@ -59,6 +62,7 @@ security_events = [
 ]
 
 
+# Public homepage
 @app.get("/")
 def home():
     return {
@@ -67,6 +71,7 @@ def home():
     }
 
 
+# Public health check
 @app.get("/health")
 def health():
     return {
@@ -75,17 +80,23 @@ def health():
     }
 
 
-@app.get("/api/logs", dependencies=[verify_api_key])
+# Protected endpoint: Retrieve all security events
+@app.get("/api/logs", dependencies=[Depends(verify_api_key)])
 def get_logs():
     return {
         "events": security_events
     }
 
 
-@app.get("/api/logs/{event_id}", dependencies=[verify_api_key])
+# Protected endpoint: Retrieve a specific security event
+@app.get("/api/logs/{event_id}", dependencies=[Depends(verify_api_key)])
 def get_log(event_id: int):
+
     for event in security_events:
         if event["event_id"] == event_id:
             return event
 
-    return {"error": "Event not found"}
+    raise HTTPException(
+        status_code=404,
+        detail="Event not found"
+    )
