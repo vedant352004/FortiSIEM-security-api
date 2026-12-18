@@ -1,4 +1,7 @@
-from fastapi import FastAPI
+import os
+import hmac
+
+from fastapi import FastAPI, Header, HTTPException
 from datetime import datetime, timezone
 
 app = FastAPI(
@@ -6,6 +9,24 @@ app = FastAPI(
     description="Security event API for FortiSIEM onboarding practice",
     version="1.0"
 )
+
+# Read the API key from an environment variable
+API_KEY = os.getenv("API_KEY")
+
+
+def verify_api_key(x_api_key: str = Header(default=None)):
+    if not API_KEY:
+        raise HTTPException(
+            status_code=500,
+            detail="API key is not configured on the server"
+        )
+
+    if not x_api_key or not hmac.compare_digest(x_api_key, API_KEY):
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid or missing API key"
+        )
+
 
 security_events = [
     {
@@ -54,14 +75,14 @@ def health():
     }
 
 
-@app.get("/api/logs")
+@app.get("/api/logs", dependencies=[verify_api_key])
 def get_logs():
     return {
         "events": security_events
     }
 
 
-@app.get("/api/logs/{event_id}")
+@app.get("/api/logs/{event_id}", dependencies=[verify_api_key])
 def get_log(event_id: int):
     for event in security_events:
         if event["event_id"] == event_id:
